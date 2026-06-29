@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+service ExporterService {
+  rpc send_snapshot (Snapshot) returns (google.protobuf.Empty);
+}
+
+message Snapshot {
+  repeated Metric metrics = 1;
+  google.protobuf.Timestamp timestamp = 2;
+}
+
+message Metric {
+  string name = 1;
+  map<string, string> labels = 2;
+  double value = 3;
+}
