@@ -1,6 +1,7 @@
 from collector import collectors_registered, add_global_labels, wrap_metric, format_metric
 import cpu_collector
 import memory_collector
+import api_collector
 import time
 from generated import metrics_pb2, metrics_pb2_grpc
 import grpc
