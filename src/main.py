@@ -1,4 +1,4 @@
-from collector import collectors_registered, add_global_labels, wrap_metric
+from collector import collectors_registered, add_global_labels, wrap_metric, format_metric
 import cpu_collector
 import memory_collector
 import time
@@ -14,19 +14,20 @@ def main():
         try:
             add_global_labels({"env": "development"})
             while True:
-                time.sleep(1)
+                time.sleep(5)
                 snapshot = metrics_pb2.Snapshot()
                 for collector in collectors_registered:
                     raw_metrics = collector.collect()
                     for raw_metric in raw_metrics:
                         metric = wrap_metric(raw_metric)
                         snapshot.metrics.append(metric)
-                print(snapshot.metrics)
+                print("\n".join(format_metric(m) for m in snapshot.metrics))
                 try:
                     response = stub.send_snapshot(snapshot)
                     print("Metricas enviadas correctamente")
                 except grpc.RpcError as e:
                     print(f"Error en la llamada gRPC: {e}")
+                
         except KeyboardInterrupt:
             print("Cerrando cliente")
 

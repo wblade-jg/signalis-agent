@@ -21,3 +21,9 @@ def wrap_metric(metric):
 
 def add_global_labels(labels):
     global_labels.update(labels)
+
+
+def format_metric(metric):
+    labels = ",".join(f'{k}="{v}"' for k, v in sorted(metric.labels.items()))
+    suffix = f"{{{labels}}}" if metric.labels else ""
+    return f"{metric.name}{suffix} {metric.value:g}"
